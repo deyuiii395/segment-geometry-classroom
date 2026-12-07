@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>一条数轴，破解九类线段问题 · 课堂动画</title>
+<style>
+:root{--paper:#f7f6f0;--white:#fffefa;--ink:#193542;--muted:#536a70;--line:#c9d4d0;--teal:#007c77;--soft:#e5f1ec;--gold:#ac680c;--red:#b64a30;--faint:#c6d6d1;font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit}button:disabled{cursor:default;opacity:.42}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da9436;outline-offset:3px}header{height:70px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1330px)/2));gap:12px}header strong{font-size:17px;font-weight:580;letter-spacing:.045em}header .brand{display:flex;align-items:center;gap:14px}.brand svg{width:40px;height:32px;flex:none}.top-actions{display:flex;gap:12px;align-items:center}.time,.group,.over,.stepid,output{font-variant-numeric:tabular-nums}.time{color:#d4dfdf;font-size:13px}.fs{border:1px solid #728489;background:transparent;color:#fff;border-radius:6px;padding:5px 12px;font-size:13px}
+.layout{max-width:1370px;margin:auto;display:grid;grid-template-columns:222px minmax(0,1fr);gap:30px;padding:30px 25px 32px}.side{border-right:1px solid var(--line);padding-right:19px}.side h2,.over,.group{font-size:12px;letter-spacing:.12em;font-weight:600}.side h2{color:var(--muted);margin:0 0 24px}.group{color:var(--muted);margin:20px 0 7px}.item{width:100%;text-align:left;padding:10px 6px;display:flex;align-items:center;gap:11px;background:transparent;border:0;border-radius:6px;font-size:15px;line-height:1.5}.item .num{font-size:12px;letter-spacing:.05em;color:var(--muted);font-variant-numeric:tabular-nums}.item:hover,.variant:hover,.btn:hover:not(:disabled){background:#e8eeea}.item[aria-current=true]{background:var(--ink);color:white}.item[aria-current=true] .num{color:#d7e4e0}.side footer{margin-top:32px;font-size:12px;color:var(--muted)}main{min-width:0}.over{color:var(--muted);margin:0 0 3px}.mh{display:flex;align-items:center;gap:12px}h1{font-size:clamp(24px,2.8vw,36px);letter-spacing:-.03em;margin:0 0 6px;font-weight:650;line-height:1.36}.problem,.ask{margin:2px 0;line-height:1.68;font-size:clamp(15px,1.35vw,19px)}.ask{white-space:pre-line}.variants{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.variant{border:1px solid var(--line);background:transparent;border-radius:99px;font-size:14px;line-height:1.45;padding:5px 12px}.variant[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.frame{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}.figtitle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;font-size:12px;color:var(--muted);border-bottom:1px solid #e4e9e5}.figtitle b{font-weight:550;color:var(--ink)}.canvas{width:100%;padding:5px 15px;background-image:radial-gradient(#cbd8d265 .85px,transparent .9px);background-size:16px 16px}svg.board{display:block;width:100%;height:clamp(235px,29vh,310px);font-family:inherit;overflow:visible}svg.board text{font-weight:500;paint-order:stroke fill;stroke:var(--white);stroke-width:3px;stroke-linejoin:round}
+.caption{min-height:82px;display:flex;align-items:baseline;gap:15px;background:#f0f4ef;padding:13px 20px}.caption b{white-space:nowrap;font-size:12px;letter-spacing:.09em;color:var(--muted);font-weight:550}.caption p{font-size:clamp(15px,1.4vw,19px);margin:0;line-height:1.58}.controls{padding:15px 20px 16px}.trackrow{display:flex;align-items:center;gap:13px}input[type=range]{width:100%;min-width:0;accent-color:var(--teal);cursor:pointer;height:22px;margin:0}output{font-size:13px;color:var(--muted);white-space:nowrap}.buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}.btn,select{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:6px 12px;line-height:1.55;font-size:14px;color:var(--ink)}.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:90px}.btn.primary:hover:not(:disabled){background:#294953}.spacer{flex:1}.label{font-size:12px;color:var(--muted)}.stepnav{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 0}.sbtn{background:transparent;border:1px solid transparent;border-radius:4px;color:var(--muted);font-size:13px;padding:4px 7px}.sbtn:hover{border-color:var(--line)}.sbtn.on{background:#e4ede7;color:var(--ink)}.mobile-nav{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(min-width:1600px){.layout{padding-top:45px}svg.board{height:340px}.caption{min-height:85px}}
+@media(max-width:900px){.layout{grid-template-columns:165px minmax(0,1fr);gap:16px;padding:20px 14px}.side{padding-right:9px}.item{font-size:14px;gap:6px}.canvas{padding:4px 1px}}
+@media(max-width:710px){header{height:auto;min-height:51px;padding:8px 13px}.brand svg{width:27px}.brand{gap:8px!important}header strong{font-size:14px}.time{display:none}.fs{font-size:12px;padding:4px 8px}.layout{display:block;padding:12px}.side{display:none}.mobile-nav{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mobile-nav select{flex:1;min-width:0}.caption{padding:10px;gap:8px;min-height:80px}.stepid{display:none}.controls{padding:10px}.figtitle{padding:8px 12px}.btn,select{padding:6px 9px;font-size:13px}.frame{margin-top:10px}.buttons{gap:5px}.buttons .label{display:none}.variants{margin-bottom:6px}.stepnav{gap:2px}.sbtn{font-size:12px}.time{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+body.focus .side{display:none}body.focus .layout{display:block;max-width:1160px}body.focus .mobile-nav{display:flex;justify-content:flex-end;align-items:center;gap:7px}body.focus svg.board{height:clamp(240px,36vh,380px)}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><g fill="none" stroke="#b1ddca" stroke-width="2"><path d="M3 21h34M6 26V15m13 11V8m14 18V4"/><path d="M6 12l27-11" stroke="#eab976"/></g></svg><strong>一条数轴，破解九类线段问题</strong></div><div class="top-actions"><span class="time">七年级数学　/　40 分钟课堂版</span><button class="fs" id="fs" type="button" aria-pressed="false">专注演示</button></div></header>
+<div class="layout"><aside class="side"><h2>课堂目录</h2><nav id="nav" aria-label="选择题目"></nav><footer>空格　播放 / 暂停<br>← →　上一步 / 下一步</footer></aside><main>
+<div class="mobile-nav"><label for="msel">题目</label><select id="msel"></select></div>
+<p class="over" id="over"></p><div class="mh"><h1 id="title"></h1></div><div id="variants" class="variants" aria-label="选择情形"></div><p id="problem" class="problem"></p><p id="ask" class="ask"></p>
+<section class="frame" aria-label="分步动画"><div class="figtitle"><b>几何演示</b><span id="stage"></span></div>
+<div class="canvas"><svg id="board" class="board" role="img" aria-label="线段示意图"></svg></div>
+<div class="caption"><b class="stepid" id="stepid"></b><p id="caption"></p></div>
+<div class="controls"><div class="trackrow"><input type="range" id="slider" min="0" step="0.001" value="0" aria-label="拖动动画进度"><output id="pos"></output></div>
+<div class="buttons"><button type="button" class="btn primary" id="play">▶ 播放</button><button type="button" class="btn" id="prev">上一步</button><button type="button" class="btn" id="next">下一步</button><button type="button" class="btn" id="restart">重置</button><i class="spacer"></i><label class="label" for="speed">播放速度</label><select id="speed" aria-label="播放速度"><option value=".6">慢速</option><option value="1" selected>常速</option><option value="1.6">快速</option></select></div></div></section>
+<nav id="stepnav" class="stepnav" aria-label="跳转到动画步骤"></nav><div id="a11y" class="sr" aria-live="polite"></div></main></div>
+<script>
+'use strict';
+const scenes=[],clamp01=v=>Math.min(1,Math.max(0,v)),atKeys=(t,arr)=>{const z=Math.min(arr.length-1,Math.max(0,t)),k=Math.floor(z);return arr[k]+((arr[k+1]??arr[k])-arr[k])*(z-k)};
+(()=>{
+  const mix=(a,b,s)=>a+(b-a)*s;
+  const nfmt=x=>Number(x.toFixed(1)).toString();
+  function band(g,a,b,y,c,h=8){if(Math.abs(a-b)>0.015)g.bar(Math.min(a,b),Math.max(a,b),y,c,h)}
+  function axis(g,x1,x2,y){g.line(x1,y,x2,y,'ink',2)}
+  function keyDots(g,keys,y){keys.forEach(([x,n])=>g.point(x,y,n,'ink',-13))}
+  function graduations(g,xa,xb,y,count,amount,c){
+    for(let i=0;i<=count;i++){
+      const p=clamp01(amount*(count+1)-i); if(p>0)g.line(mix(xa,xb,i/count),y-8*p,mix(xa,xb,i/count),y+8*p,c,2);
+    }
+  }
+  scenes[0]={title:'重叠线段的和与差',variants:[{
+    name:'线段的和与差',
+    problem:'A、C、D、B 四点依次共线，AB＝24 cm，CD＝6 cm，AD 比 CB 长 6 cm。',
+    ask:'（1）求 AD＋CB 的值及 AD、CB 的长。\n（2）求 AC 与 DB 的差，并判断 AC 是 DB 的几倍。',
+    steps:[
+      {label:'读图',caption:'找出 AD 和 CB 各自从哪里开始、在哪里结束。'},
+      {label:'描出两段',caption:'两条纸带合计覆盖整个 AB，且在 CD 上多覆盖一次。AD＋CB＝24＋6＝30 cm。'},
+      {label:'左端对齐',caption:'把 CB 的纸带平移到 AD 下方，纸带长度不变。AD 比 CB 多出的部分长 6 cm。'},
+      {label:'比较长短',caption:'去掉长纸带多出的 6 cm，剩下两条等长纸带。CB＝(30－6)÷2＝12 cm，AD＝18 cm。'},
+      {label:'各去掉 CD',caption:'从 AD 和 CB 中各去掉 CD，得到 AC＝12 cm、DB＝6 cm。差仍为 6 cm，AC 是 DB 的 2 倍。'}
+    ],
+    draw(g,t){
+      const A=12,C=50,D=69,B=88,u=clamp01(t),align=clamp01(t-1),cut=clamp01(t-3),s3=clamp01(t-2);
+      axis(g,A,B,55);keyDots(g,[[A,'A'],[C,'C'],[D,'D'],[B,'B']],55);
+      g.bracket(C,D,65,'6 cm','muted');
+      g.text(50,15,'AB ＝ 24 cm','muted',13);
+      const y1=125,y2=167,shortStart=mix(C,A,align);
+      if(t>0){
+        g.text(8,y1+4,cut>.99?'AC':'AD','teal',14,'end');
+        g.text(8,y2+4,cut>.99?'DB':'CB','gold',14,'end');
+        band(g,A,mix(A,D,u),y1,'teal');
+        band(g,shortStart,shortStart+(B-C)*u,y2,'gold');
+        if(t>=1 && t<2){
+          [C,D].forEach(x=>g.line(x,63,x,y1+9,'muted',1,'3 4'));
+        }
+        if(t>=2){
+          band(g,A+(B-C),D,y1,'red',8);
+          if(t<3.5)g.bracket(A+(B-C),D,y1+10,'多 6 cm','red');
+        }
+        if(s3>.7 && cut<.2){
+          g.text(50,218,'AD ＝ 18 cm　　CB ＝ 12 cm','ink',15);
+        }
+        if(cut>0){
+          // Both paper strips have been aligned. CD is the rightmost 6 cm of AD
+          // and the leftmost 6 cm of CB. Remove them on their actual ends.
+          const d=19*cut;
+          band(g,D-d,D,y1,'faint');
+          band(g,A,A+d,y2,'faint');
+          band(g,A,D-d,y1,'teal');
+          if(cut>.98)g.text(50,218,'AC ＝ 12 cm　　DB ＝ 6 cm','ink',15);
+        }
+      }
+    }
+  }]};
+  scenes[1]={title:'同一线段的两种等分',variants:[{
+    name:'等分点',
+    problem:'AB＝24 cm。将 AB 四等分，从 A 端数的第一个分点为 P。再将 AB 六等分，从 B 端数的第二个分点为 Q。',
+    ask:'在图中标出 P、Q，求 PQ 的长及 AP∶PQ∶QB。',
+    steps:[
+      {label:'读图',caption:'两次等分用的是同一条线段。留意两次从哪一端数。'},
+      {label:'从 A 数',caption:'四等分后，从 A 向 B 数一格，得到 P。'},
+      {label:'从 B 数',caption:'六等分后，从 B 向 A 数两格，得到 Q。将两行分点投到同一条线段上。'},
+      {label:'统一小格',caption:'把 AB 等分成 12 小格，每格长 24÷12＝2 cm。P、Q 都落在整格的分界处。'},
+      {label:'读取结果',caption:'AP、PQ、QB 依次占 3、5、4 格。PQ＝5×2＝10 cm，AP∶PQ∶QB＝3∶5∶4。'}
+    ],
+    draw(g,t){
+      const A=12,B=88,L=B-A,P=A+L/4,Q=B-L/3;
+      g.text(50,15,'AB ＝ 24 cm','ink',14);
+      const y1=59,y2=120,y3=186,s=clamp01(t),q=clamp01(t-1),d=clamp01(t-2),f=clamp01(t-3);
+      axis(g,A,B,y1);keyDots(g,[[A,'A'],[B,'B']],y1);
+      if(s>0){
+        graduations(g,A,B,y1,4,s,'muted');const pos=mix(A,P,s);band(g,A,pos,y1,'teal',5);
+        g.point(pos,y1,'P','teal',20);
+      }
+      if(q>0){
+        axis(g,A,B,y2);keyDots(g,[[A,'A'],[B,'B']],y2);
+        graduations(g,B,A,y2,6,q,'muted');const pos=mix(B,Q,q);band(g,pos,B,y2,'gold',5);g.point(pos,y2,'Q','gold',20);
+      }
+      if(d>0){
+        axis(g,A,B,y3);keyDots(g,[[A,'A'],[B,'B']],y3);
+        graduations(g,A,B,y3,12,d,'muted');
+        g.line(P,y1+24,P,mix(y1+24,y3,d),'teal',1.2,'4 4');
+        g.line(Q,y2+24,Q,mix(y2+24,y3,d),'gold',1.2,'4 4');
+        if(d>.85){g.point(P,y3,'P','teal',21);g.point(Q,y3,'Q','gold',21)}
+      }
+      if(f>0){
+        band(g,A,mix(A,P,f),y3,'teal',6);band(g,P,mix(P,Q,f),y3,'ink',6);band(g,Q,mix(Q,B,f),y3,'gold',6);
+        if(f>.8)[[A,P,'3 格'],[P,Q,'5 格'],[Q,B,'4 格']].forEach(([a,b,l])=>g.text((a+b)/2,232,l,'ink',14));
+      }
+    }
+  }]};
+  scenes[6]={title:'四段距离之和的最小值',variants:[{
+    name:'距离和',
+    problem:'C、D 是 AB 的三等分点，AC＝CD＝DB＝12 cm。点 X 在直线 AB 上。',
+    ask:'求 XA＋XC＋XD＋XB 的最小值，标出所有取得最小值的位置，并说明理由。',
+    steps:[
+      {label:'直线外侧',caption:'先把 X 放在线段 AB 外。观察上方的点和下方两组路程。'},
+      {label:'到达 A',caption:'X 到达 A，XA＋XB 降至 36 cm。只要 X 位于 AB 上，这一组的和就不再变化。'},
+      {label:'到达 C',caption:'X 到达 C，XC＋XD 也降至 12 cm，两组之和首次同时取到最小值。'},
+      {label:'经过 CD',caption:'X 从 C 走到 D。两组的和都保持不变，所以整段 CD（含端点）上的位置都能取得 48 cm。'},
+      {label:'越过 D',caption:'X 继续走到 B，XC＋XD 开始增大。只让 XA＋XB 取最小值还不够。'},
+      {label:'越过 B',caption:'X 到 B 外侧后，两组路程都要折返。最小值是 36＋12＝48 cm，恰在闭线段 CD 上取得。'}
+    ],
+    draw(g,t){
+      const pos=atKeys(t,[-8,0,12,24,36,44]),x=v=>8+(v+8)*84/52;
+      const A=x(0),B=x(36),C=x(12),D=x(24),X=x(pos);
+      const sum1=Math.abs(pos)+Math.abs(pos-36),sum2=Math.abs(pos-12)+Math.abs(pos-24);
+      axis(g,4,96,66);g.line(4,66,5.5,63,'ink',2);g.line(96,66,94.5,63,'ink',2);
+      if(t>=2)band(g,C,D,66,'teal',5);
+      [[A,'A'],[C,'C'],[D,'D'],[B,'B']].forEach(([p,l])=>g.point(p,66,l,'ink',22));
+      g.point(X,65,'X','red',-13);g.line(X,76,X,188,'muted',1,'3 4');
+      g.text(5,115,'XA ＋ XB','muted',13,'start');g.text(94,115,nfmt(sum1)+' cm','ink',14,'end');
+      band(g,A,X,128,'teal',4);band(g,X,B,136,'teal',4);
+      g.text(5,162,'XC ＋ XD','muted',13,'start');g.text(94,162,nfmt(sum2)+' cm','ink',14,'end');
+      band(g,C,X,175,'gold',4);band(g,X,D,183,'gold',4);
+      g.text(50,227,'距离和　'+nfmt(sum1+sum2)+' cm','ink',17);
+    }
+  }]};
+})();
+
+scenes[2]=(()=>{
+  // Raw geometric positions are private to the drawing. Only given or deduced lengths are printed.
+  const X=s=>8+s*3.5, z=(t,k)=>Math.min(1,Math.max(0,t-k)), mix=(a,b,h)=>a+(b-a)*h;
+  const inc=(t,k)=>{const h=z(t,k);return h*h*(3-2*h)};
+  const b=(g,l,r,y,c,h=7)=>{if(r-l>0.015)g.bar(X(l),X(r),y,c,h)};
+  const d=(g,l,r,y,text,c='muted')=>g.bracket(X(l),X(r),y,text,c);
+  const txt=(g,x,y,s,c='muted',sz=14)=>g.text(X(x),y,s,c,sz,'middle');
+  const pin=(g,x,y,l,col='ink',dy=-12)=>g.point(X(x),y,l,col,dy);
+  const track=(g,pts)=>{
+    g.line(X(0),40,X(24),40,'ink',2);
+    pts.forEach(a=>pin(g,a[0],40,a[1],a[2]||'ink',a[3]||-12));
+  };
+  const tick=(g,l,r,y,n,c)=>{
+    const x=X((l+r)/2);for(let j=0;j<n;j++){let u=x+0.85*(j-(n-1)/2);g.line(u-.24,y+5,u+.24,y-5,c,1.7)}
+  };
+  const ribbon=(g,l,r,y,col)=>b(g,l,r,y,col,8);
+  const step=(label,caption)=>({label,caption});
+  function join(name,merge=false) {
+    const joint=merge?'B、C':'C';
+    const p=merge?'点 B、C 在线段 AD 内重合，AD＝24 cm。M、N 分别是 AB、CD 的中点。':'点 C 在线段 AD 内，AD＝24 cm。M、N 分别是 AC、CD 的中点。';
+    const a=merge?'AB':'AC', ha=merge?'MB':'MC';
+    return {name, problem:p,ask:'求 MN 的长。',steps:[
+      step('观察两段',a+' 和 CD 首尾相接，拼成 AD。'),
+      step('各取一半','保留靠近接点的两半，分别是 '+ha+' 和 CN。'),
+      step('拼到一起',ha+'＋CN＝MN，两段的一半拼在一起，恰好是 AD 的一半。'),
+      step('改变接点','接点移动，两个中点也移动，MN 仍等于 24÷2＝12 cm。')
+    ],draw(g,t){
+      const e=inc(t,2),j=(merge?10:8)+7*e,m=j/2,n=(j+24)/2,h=inc(t,0),v=inc(t,1);
+      track(g,[[0,'A'],[m,'M','teal'],[j,joint],[n,'N','gold'],[24,'D']]);
+      ribbon(g,0,j,90,'faint');ribbon(g,j,24,121,'faint');
+      b(g,mix(0,m,h),m,90,'teal');b(g,m,j,mix(90,161,v),'teal');
+      b(g,n,mix(24,n,h),121,'gold');b(g,j,n,mix(121,161,v),'gold');
+      if(h>.2){tick(g,0,m,90,1,'ink');tick(g,m,j,mix(90,161,v),1,'ink');tick(g,j,n,mix(121,161,v),2,'ink');tick(g,n,24,121,2,'ink')}
+      if(h>.25){txt(g,j/2+ (j-m)/2,mix(90,161,v)-9,ha,'teal');txt(g,(j+n)/2,mix(121,161,v)-9,'CN','gold')}
+      if(v>.92)d(g,m,n,177,t>=3?'MN＝12 cm':'MN','ink');
+    }};
+  }
+  const nested={name:'共端点',problem:'点 C 在线段 AD 内，AD＝24 cm，AC＝8 cm。M 是 AC 的中点，N 是 AD 的中点，E 是 AM 的中点。',ask:'分别求 MN 和 EN 的长。', steps:[
+    step('对齐起点','AC 与 AD 都从 A 出发。'),
+    step('标出中点','把 AC、AD 分别折半，得到 AM＝4 cm，AN＝12 cm。'),
+    step('求中点间距','从 AN 中去掉 AM，剩下 MN＝12－4＝8 cm。'),
+    step('再折半一次','E 平分 AM，AE＝2 cm。EN＝AN－AE＝12－2＝10 cm。')
+  ],draw(g,t){let f=inc(t,0),s=inc(t,1),e=inc(t,2);
+    const pts=[[0,'A'],[8,'C'],[24,'D']];if(f>.02)pts.push([4,'M','teal'],[12,'N','gold']);if(e>.02)pts.push([2,'E','red',28]);
+    track(g,pts);ribbon(g,0,8,89,'faint');ribbon(g,0,24,135,'faint');
+    b(g,0,mix(8,4,f),89,'teal');b(g,mix(0,4,s),mix(24,12,f),135,'gold');
+    if(e>0)b(g,0,mix(4,2,e),89,'red');
+    if(f>.9)txt(g,2,78,e>.9?'AE＝2':'AM＝4',e>.9?'red':'teal');else txt(g,4,77,'AC＝8','teal');
+    if(s<.9)txt(g,12,124,f>.9?'AN＝12':'AD＝24','gold');
+    if(s>.9)d(g,4,12,148,'MN＝8 cm','gold');
+    if(e>0){b(g,mix(4,2,e),12,194,'red');if(e>.9)d(g,2,12,205,'EN＝10 cm','red')}
+  }};
+  const overlap={name:'交叠',problem:'点 A、C、B、D 依次共线，AD＝24 cm，BC＝8 cm。M、N 分别是 AB、CD 的中点。',ask:'求 MN 的长。',steps:[
+    step('看两条纸带','两条纸带分别是 AB 和 CD。BC 在两条纸带上各出现一次。两条纸带合起来有多长？'),
+    step('各取外侧一半','AB＋CD＝24＋8＝32 cm。分别在 M、N 处取半，只保留靠 A 的 AM 和靠 D 的 ND。'),
+    step('放回整段两端','把 AM 放回 AD 左端，把 ND 放回右端。两端合计（24＋8）÷2＝16 cm。'),
+    step('看中间剩余','去掉两端后，AD 中间剩下 MN，所以 MN＝24－16＝8 cm。')
+  ],draw(g,t){const l=3.6,r=l+8,m=r/2,n=(l+24)/2,a=inc(t,0),v=inc(t,1),s=inc(t,2);
+    track(g,[[0,'A'],[l,'C'],[r,'B'],[24,'D']]);
+    if(a>.04){pin(g,m,40,'M','teal',23);pin(g,n,40,'N','gold',23)}
+    ribbon(g,0,r,85,'faint');ribbon(g,l,24,121,'faint');
+    b(g,0,mix(r,m,a),mix(85,172,v),'teal');b(g,mix(l,n,a),24,mix(121,172,v),'gold');
+    txt(g,m/2,mix(85,172,v)-10,a>.85?'AM':'AB','teal');
+    txt(g,(n+24)/2,mix(121,172,v)-10,a>.85?'ND':'CD','gold');
+    if(a>.9){tick(g,0,m,mix(85,172,v),1,'ink');tick(g,m,r,85,1,'ink');tick(g,l,n,121,2,'ink');tick(g,n,24,mix(121,172,v),2,'ink')}
+    if(v>0){g.line(X(m),65,X(m),mix(85,168,v),'muted',1,'3 4');g.line(X(n),65,X(n),mix(121,168,v),'muted',1,'3 4');g.line(X(m),172,X(n),172,'faint',2);if(s>0){b(g,m,mix(m,n,s),172,'red');if(s>.85)d(g,m,n,184,'MN＝8 cm','red')}}
+    if(t<1)d(g,l,r,145,'BC＝8 cm');
+  }};
+  const separated={name:'分离',problem:'点 A、B、C、D 依次共线，AD＝24 cm，BC＝8 cm。M、N 分别是 AB、CD 的中点。',ask:'求 MN 的长，说明中间的 BC 算了几次。',steps:[
+    step('找出空隙','AB 和 CD 中间隔着 BC＝8 cm。'),
+    step('描出中点间距','从 M 到 N，要走过 MB、BC、CN。'),
+    step('再拼一份','在 MB 与 CN 外各补一半，先把图补成 AD；这时只补了 MB 与 CN，还差一段 BC。'),
+    step('比较总长度','再接一段 BC，得到两份 MN。2MN＝AD＋BC＝32 cm，所以 MN＝16 cm。')
+  ],draw(g,t){const e=inc(t,0),v=inc(t,1),s=inc(t,2);const sx=u=>14+u*2.24,m=3,bp=6,cp=14,n=19;
+    const bar=(u,vv,y,c,h=7)=>{if(vv-u>.001)g.bar(sx(u),sx(vv),y,c,h)};
+    g.line(sx(0),40,sx(24),40,'ink',2);
+    [[0,'A'],[m,'M'],[bp,'B'],[cp,'C'],[n,'N'],[24,'D']].forEach(([x,k])=>g.point(sx(x),40,k,'ink',-12));
+    g.bracket(sx(bp),sx(cp),58,'BC＝8 cm','muted');
+    bar(m,mix(m,bp,e),116,'teal');bar(bp,mix(bp,cp,e),116,'red');bar(cp,mix(cp,n,e),116,'gold');
+    if(e>.94)g.bracket(sx(m),sx(n),128,'MN','ink');
+    if(v>0){
+      bar(mix(m,0,v),m,181,'teal');bar(m,bp,181,'teal');bar(bp,cp,181,'red');bar(cp,n,181,'gold');bar(n,mix(n,24,v),181,'gold');
+      if(v>.9)g.bracket(sx(0),sx(24),193,'AD＝24 cm','ink');
+    }
+    if(s>0){bar(24,mix(24,32,s),181,'red');if(s>.85)g.bracket(sx(24),sx(32),193,'BC＝8','red')}
+  }};
+  return {title:'双中点的四种位置',variants:[join('相邻'),nested,overlap,separated,join('重合',true)]};
+})();
+
+(() => {
+  const display = n => (Math.round(n*10)/10).toString();
+  const axisX = (s,L) => 8 + 84*s/L;
+  const timeLabel=(g,s)=>g.text(50,26,'运动时间　'+display(s)+' 秒','ink',16);
+  const fixed=(g,s,L,label,y)=> {
+    const x=axisX(s,L);
+    g.line(x,y-5,x,y+5,'ink',2);
+    g.text(x,y-12,label,'ink',14);
+  };
+  // Two lanes use the same scale. The dashed line joins simultaneous positions only at a meeting.
+  function race(g,T,L,p,q,C){
+    const X = n => axisX(n,L);
+    timeLabel(g,T);
+    g.line(X(0),79,X(L),79,'muted',2);
+    for(const [s,label] of (C==null?[[0,'A'],[L,'B']]:[[0,'A'],[C,'C'],[L,'B']])) {
+      g.line(X(s),83,X(s),158,'faint',1,'3 4');
+      fixed(g,s,L,label,79);
+    }
+    g.line(X(0),111,X(L),111,'faint',2);
+    g.line(X(0),154,X(L),154,'faint',2);
+    g.dot(X(p),111,'teal',6);
+    g.text(X(p),101,'P','teal',14);
+    g.dot(X(q),154,'gold',6);
+    g.text(X(q),177,'Q','gold',14);
+    if (Math.abs(p-q)<0.001) {
+      g.line(X(p),118,X(p),147,'red',2,'3 3');
+      g.text(50,218,'两点重合　PQ＝0 cm','red',15);
+    } else {
+      const lo=X(Math.min(p,q)),hi=X(Math.max(p,q));
+      g.line(lo,196,hi,196,'ink',2);
+      g.line(lo,192,lo,200,'ink',2);
+      g.line(hi,192,hi,200,'ink',2);
+      g.text(50,220,'间距　PQ＝'+display(Math.abs(p-q))+' cm','ink',15);
+    }
+  }
+  scenes[3]={title:'动点经过定点',variants:[{
+    name:'越过 B 前后',
+    problem:'A、B、C 依次共线，AB＝12 cm，BC＝18 cm。P 从 A 出发，每秒走 2 cm，沿 AC 运动，到 C 停止。O 是 AB 的中点，M 是 AP 的中点。',
+    ask:'哪些时刻 PA＝2PB？分别求此时的 OM，并说明运动中 OM 与 PB 的数量关系。',
+    steps:[
+      {label:'从 A 出发',caption:'固定 O，跟踪 P 和 AP 的中点 M。先看 P 在 B 前，再看 P 越过 B 后。'},
+      {label:'P 在 B 前',caption:'AB 由 AP 和 PB 拼成。若 AP 是 PB 的 2 倍，AB 就有 3 份。AP＝8 cm，用时 4 秒。此时 PB＝4 cm，OM＝2 cm。'},
+      {label:'P 经过 B',caption:'第 6 秒末，P 与 B 重合，M 也与 O 重合。此时 PA＝12 cm，PB＝0，不符合 PA＝2PB。'},
+      {label:'P 越过 B',caption:'此时 AB 是 AP 与 PB 的差。若 AP 占 2 份、PB 占 1 份，则 AB 占 1 份。AP＝24 cm，用时 12 秒，PB＝12 cm，OM＝6 cm。'},
+      {label:'到 C 停止',caption:'共找到 4 秒、12 秒两种情形。从 A 看，AM、AO 分别是 AP、AB 的一半。两条半段的长度差也减半，所以整个过程中 OM＝PB÷2。'}
+    ],
+    draw(g,t){
+      const T=atKeys(t,[0,4,6,12,15]),p=2*T,m=p/2,X=n=>axisX(n,30);
+      timeLabel(g,T);
+      g.line(X(0),80,X(30),80,'ink',2);
+      for(const [s,l] of [[0,'A'],[6,'O'],[12,'B'],[30,'C']])fixed(g,s,30,l,80);
+      // Segment lengths are drawn on parallel strips at the same scale.
+      g.line(X(p),81,X(p),118,'teal',1,'3 3');
+      g.line(X(m),81,X(m),168,'gold',1,'3 3');
+      g.bar(X(Math.min(p,12)),X(Math.max(p,12)),119,'teal',5);
+      g.bar(X(Math.min(m,6)),X(Math.max(m,6)),169,'gold',5);
+      g.dot(X(p),119,'teal',6);
+      g.text(X(p),141,'P','teal',14);
+      g.dot(X(m),169,'gold',6);
+      g.text(X(m),191,'M','gold',14);
+      g.text(50,221,'PB＝'+display(Math.abs(12-p))+' cm　　OM＝'+display(Math.abs(6-m))+' cm','ink',15);
+    }
+  }]};
+  scenes[4]={title:'相向运动与先停',variants:[{
+    name:'Q 先到端点',
+    problem:'AB＝24 cm。P、Q 分别从 A、B 同时相向出发，每秒分别走 1 cm、3 cm。相遇后继续前进，各自到达另一端时停止。',
+    ask:'出发后几秒 PQ＝12 cm？找出所有符合条件的时刻。',
+    steps:[
+      {label:'相向出发',caption:'开始相距 24 cm。两点都在运动时，每秒共走 4 cm。'},
+      {label:'第一次相距 12 cm',caption:'相遇前，两点已合走 24－12＝12（cm）。12÷4＝3（秒），这是第一个时刻。'},
+      {label:'相遇',caption:'第 6 秒末，两点合走 24 cm，在距 A 6 cm 处相遇。接下来两点继续前进。'},
+      {label:'Q 到 A 停下',caption:'第 8 秒末 Q 停在 A。此时 P 距 A 8 cm，间距仅 8 cm。此后只有 P 继续运动。'},
+      {label:'检验第 9 秒末',caption:'第 9 秒末，Q 已经停下，间距只有 9 cm。此时不能再用每秒 4 cm 来计算间距的增加量。'},
+      {label:'第二次相距 12 cm',caption:'从第 8 秒末起，间距再增加 4 cm 需 4 秒。故第二个时刻是第 12 秒末。'},
+      {label:'P 到 B 停下',caption:'此后间距继续增至 24 cm，P 到 B 后保持不变。符合条件的只有第 3 秒末和第 12 秒末。'}
+    ],
+    draw(g,t){const T=atKeys(t,[0,3,6,8,9,12,24]);race(g,T,24,Math.min(24,T),Math.max(24-3*T,0),null);}
+  }]};
+  const base='C 在线段 AB 内，AB＝36 cm，AC＝12 cm。P、Q 分别从 A、C 同时向 B 出发，每秒分别走 4 cm、2 cm。';
+  const start={label:'同向出发',caption:'P 在 Q 后方 12 cm，同向运动时每秒比 Q 多走 2 cm。'};
+  const pass={label:'第一次追上',caption:'12÷（4－2）＝6（秒）。两点在第 6 秒末第一次相遇，都距 A 24 cm。'};
+  scenes[5]={title:'同向追及与折返',variants:[
+    {
+      name:'到 B 即停',problem:base+'两点各自到 B 即停。',
+      ask:'出发后几秒 P 追上 Q？P 到 B 时，两点相距多远？',
+      steps:[start,pass,
+        {label:'P 到 B 停下',caption:'P 到 B 用时 36÷4＝9（秒）。Q 从 C 起走了 2×9＝18（cm），距 B 还有 36－12－18＝6（cm）。'},
+        {label:'Q 也到 B',caption:'P 在 B 等待；Q 再走 6 cm 需 3 秒，第 12 秒末也到 B。此后两点一直重合。'}
+      ],
+      draw(g,t){const T=atKeys(t,[0,6,9,12]);race(g,T,36,Math.min(36,4*T),Math.min(36,12+2*T),12);}
+    },
+    {
+      name:'P 到 B 折返',problem:base+'P 到 B 立即按原速返回 A，Q 到 B 即停。',
+      ask:'出发后几秒两点第二次相遇？相遇点距 B 多远？',
+      steps:[start,pass,
+        {label:'P 在 B 转身',caption:'第 9 秒末 P 到 B，Q 距 B 还有 6 cm。P 从此处折返，接下来两点相向而行。'},
+        {label:'第二次相遇',caption:'折返后每秒共走 4＋2＝6（cm）。再过 1 秒两点相遇，即出发后第 10 秒末。P 从 B 返回了 4 cm，相遇点距 B 4 cm。'}
+      ],
+      draw(g,t){const T=atKeys(t,[0,6,9,10]);race(g,T,36,T<=9?4*T:36-4*(T-9),Math.min(36,12+2*T),12);}
+    }
+  ]};
+})();
+
+const $=id=>document.getElementById(id);
+const labels=['重叠与和差','四等分与六等分','双中点的四种位置','动点经过定点','相向运动与先停','同向追及与折返','四点距离和'];
+const groups={0:'线段计算',2:'中点模型',3:'动点问题',6:'距离最值'};
+let q=0,v=0,t=0,playing=false,stamp=0,hold=0,raf=0,stageCache=-1,stepOnly=false,toStep=0;
+const esc=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+function graphic(el){
+ const W=Math.max(254,el.clientWidth),H=248;
+ el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('preserveAspectRatio','none');
+ const sx=x=>(x/100*W).toFixed(2), col=c=>'var(--'+(c||'ink')+')';let a=[];
+ const g={
+ line(x1,y1,x2,y2,c='ink',w=3,d=''){a.push('<line x1="'+sx(x1)+'" y1="'+y1+'" x2="'+sx(x2)+'" y2="'+y2+'" stroke="'+col(c)+'" stroke-width="'+w+'" stroke-linecap="round" '+(d?'stroke-dasharray="'+d+'"':'')+'/>')},
+ dot(x,y,c='ink',r=4){a.push('<circle cx="'+sx(x)+'" cy="'+y+'" r="'+r+'" fill="'+col(c)+'"/>')},
+ text(x,y,s,c='ink',z=14,anc='middle'){const size=Math.max(11,z*(W<450?.86:W>820?1.12:1));a.push('<text x="'+sx(x)+'" y="'+y+'" fill="'+col(c)+'" font-size="'+size+'" text-anchor="'+anc+'">'+esc(s)+'</text>')},
+ bar(x1,x2,y,c='ink',h=10){a.push('<rect x="'+sx(Math.min(x1,x2))+'" y="'+(y-h/2)+'" width="'+sx(Math.abs(x2-x1))+'" height="'+h+'" fill="'+col(c)+'"/>')},
+ point(x,y,s,c='ink',dy=-12){g.dot(x,y,c);g.text(x,y+dy,s,c,15)},
+ bracket(x1,x2,y,s,c='muted'){g.line(x1,y,x2,y,c,1.5);for(const x of [x1,x2])g.line(x,y-5,x,y+5,c,1.5);g.text((x1+x2)/2,y+21,s,c,14)},
+ flush(){el.innerHTML=a.join('')}
+ };return g;
+}
+const variant=()=>scenes[q].variants[v],end=()=>variant().steps.length-1;
+function button(str,fn,cls){let b=document.createElement('button');b.type='button';b.className=cls;b.textContent=str;b.onclick=fn;return b}
+function stop(){playing=false;stepOnly=false;cancelAnimationFrame(raf);$('play').textContent=t>=end()?'↻ 重播':'▶ 播放';$('play').setAttribute('aria-label',t>=end()?'从头播放':'播放动画')}
+function render(){
+ const active=variant(),e=end(),k=Math.min(e,Math.floor(t+1e-7));
+ let g=graphic($('board'));active.draw(g,t);g.flush();
+ $('slider').value=t;$('pos').textContent=(k+1)+' / '+(e+1);$('prev').disabled=t<1e-7;$('next').disabled=t>=e-1e-7;
+ if(stageCache!==k){stageCache=k;const st=active.steps[k];$('stage').textContent=st.label;$('stepid').textContent='步骤 '+String(k+1).padStart(2,'0');$('caption').textContent=st.caption;$('slider').setAttribute('aria-valuetext',(k+1)+' / '+(e+1)+'，'+st.label);
+ $('board').setAttribute('aria-label',labels[q]+'，'+st.label+'。'+st.caption);
+ [...$('stepnav').children].forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-current',String(k===i))});}
+ if(!playing)$('play').textContent=t>=e?'↻ 重播':'▶ 播放';
+}
+function go(x){stop();t=Math.min(end(),Math.max(0,x));render();$('a11y').textContent=variant().steps[Math.floor(t)].label}
+function choose(n,sub=0){
+ stop();q=n;v=sub;t=0;stageCache=-1;const a=variant(),vv=scenes[q].variants;
+ $('over').textContent='课堂演示　/　第 '+(q+1)+' 题';$('title').textContent=labels[q];$('problem').textContent=a.problem;$('ask').textContent=a.ask;
+ $('msel').value=q;document.querySelectorAll('.item').forEach((b)=>b.setAttribute('aria-current',String(+b.dataset.q===q)));
+ $('variants').replaceChildren();$('variants').hidden=vv.length<2;vv.forEach((sub,i)=>{let b=button(sub.name,()=>choose(q,i),'variant');b.setAttribute('aria-pressed',String(i===v));$('variants').append(b)});
+ $('stepnav').replaceChildren();a.steps.forEach((s,i)=>{let b=button((i+1)+'　'+s.label,()=>go(i),'sbtn');$('stepnav').appendChild(b)});
+ $('slider').max=end();render();
+}
+function duration(k){
+ const times=q===3?[0,4,6,12,15]:q===4?[0,3,6,8,9,12,24]:q===5?(v===0?[0,6,9,12]:[0,6,9,10]):null;
+ return times ? 700*(times[k+1]-times[k]) : 1700;
+}
+function tick(now){if(!playing)return;
+ const raw=stamp?Math.min(now-stamp,100):0;stamp=now;let dt=raw*Number($('speed').value);
+ if(hold>0){hold-=dt;raf=requestAnimationFrame(tick);return}
+ let k=Math.floor(t+.00000001),cut=k+1;
+ if(k>=end()){stop();render();return}
+ t=Math.min(cut,t+dt/duration(k));
+ if(t>=cut-1e-7){t=cut;hold=2000;if(t>=end()||(stepOnly&&t>=toStep)){stop();render();return}}
+ render();raf=requestAnimationFrame(tick);
+}
+function start(single=false){
+ if(playing&&!single){stop();render();return}
+ stop();if(t>=end())go(0);
+ stepOnly=single;toStep=Math.min(end(),Math.floor(t+1e-7)+1);hold=single?0:(t%1<.001?850:0);stamp=0;playing=true;$('play').textContent='Ⅱ 暂停';$('play').setAttribute('aria-label','暂停动画');raf=requestAnimationFrame(tick);
+}
+labels.forEach((s,i)=>{if(groups[i]){const h=document.createElement('p');h.className='group';h.textContent=groups[i];$('nav').append(h)}const b=button('',()=>choose(i),'item');b.dataset.q=i;b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+s+'</span>';$('nav').append(b);$('msel').add(new Option((i+1)+'　'+s,i))});
+$('msel').onchange=e=>choose(+e.target.value);$('play').onclick=()=>start();$('prev').onclick=()=>go(Math.ceil(t-1e-7)-1);
+$('next').onclick=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?go(Math.floor(t+1e-7)+1):start(true);
+$('restart').onclick=()=>go(0);$('slider').oninput=e=>go(+e.target.value);
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+ if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();start()}});
+function focusMode(on){document.body.classList.toggle('focus',on);$('fs').textContent=on?'退出专注':'专注演示';$('fs').setAttribute('aria-pressed',String(on))}
+$('fs').onclick=()=>focusMode(!document.body.classList.contains('focus'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')focusMode(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();render()}});new ResizeObserver(()=>render()).observe($('board'));choose(0);
+
+</script></body></html>
